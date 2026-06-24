@@ -22,8 +22,45 @@ authenticate **once**, not per run.
 
 ## Prerequisites
 
-- Docker Desktop (Windows/macOS) or Docker Engine (Linux).
+- Docker (Desktop on Windows/macOS, Engine on Linux) — see [Installing Docker](#installing-docker) below.
 - A ChatGPT plan that includes Codex.
+
+### Installing Docker
+
+**Windows**
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) (requires WSL2; the installer prompts to enable it if needed).
+2. Launch Docker Desktop and wait for it to report "Engine running" in the bottom-left status.
+3. Verify from PowerShell:
+
+   ```powershell
+   docker --version
+   docker run hello-world
+   ```
+
+**macOS**
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Apple Silicon or Intel build), or `brew install --cask docker`.
+2. Launch Docker Desktop once from Applications to finish setup.
+3. Verify: `docker --version && docker run hello-world`.
+
+**Linux**
+
+1. Install Docker Engine via your distro's package manager or the [official install script](https://docs.docker.com/engine/install/):
+
+   ```bash
+   curl -fsSL https://get.docker.com | sh
+   ```
+
+2. Add your user to the `docker` group so you don't need `sudo` for every command, then re-login:
+
+   ```bash
+   sudo usermod -aG docker "$USER"
+   ```
+
+3. Verify: `docker --version && docker run hello-world`.
+
+If `docker run hello-world` prints a success message, you're ready to build the image below.
 
 ## Setup
 
